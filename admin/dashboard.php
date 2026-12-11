@@ -37,9 +37,7 @@ $flash = getFlash();
         <div class="container nav-shell">
             <a class="brand" href="../index.html">Alpha Moussa <span>Sow</span> <span class="tag tag-dim" style="margin-left:8px;">admin</span></a>
             <div class="admin-actions">
-                <a class="btn btn-ghost" href="project_form.php">Ajouter un projet</a>
-                <a class="btn btn-ghost" href="technologies.php">Technologies</a>
-                <a class="btn btn-primary" href="logout.php">Déconnexion</a>
+                <a class="btn btn-ghost btn-sm" href="logout.php">Déconnexion</a>
             </div>
         </div>
     </header>
@@ -68,73 +66,68 @@ $flash = getFlash();
             </div>
         </div>
 
-        <div class="admin-panel panel-grid">
-            <section class="panel-box">
-                <div class="panel-header">
-                    <h2>Projets récents</h2>
-                    <a class="btn btn-ghost" href="project_form.php">Nouveau projet</a>
+        <section class="admin-panel panel-box">
+            <div class="panel-header">
+                <h2>Projets</h2>
+                <div class="panel-tools">
+                    <a class="btn btn-primary btn-sm" href="project_form.php">+ Nouveau projet</a>
+                    <a class="btn btn-ghost btn-sm" href="technologies.php">Technologies</a>
+                    <a class="btn btn-ghost btn-sm" href="../index.html" target="_blank" rel="noopener">Voir le site ↗</a>
                 </div>
+            </div>
 
-                <?php if ($flash): ?>
-                    <div class="alert alert-success">
-                        <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8'); ?>
-                    </div>
-                <?php endif; ?>
+            <?php if ($flash): ?>
+                <div class="alert alert-<?= $flash['type'] === 'error' ? 'error' : 'success'; ?>">
+                    <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8'); ?>
+                </div>
+            <?php endif; ?>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Titre</th>
-                                <th>Catégorie</th>
-                                <th>Ordre</th>
-                                <th>Publication</th>
-                                <th>Avancement</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php if ($projects): ?>
-                                <?php foreach ($projects as $project): ?>
-                                    <tr>
-                                        <td><strong><?= htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
-                                        <td><?= htmlspecialchars(projectLabel(CATEGORY_LABELS, $project['category'], 'fr'), ENT_QUOTES, 'UTF-8'); ?></td>
-                                        <td><?= (int) ($project['display_order'] ?? 0); ?></td>
-                                        <td><?= $project['status'] === 'published' ? 'Publié' : 'Brouillon'; ?><?= !empty($project['featured']) ? ' · en avant' : ''; ?></td>
-                                        <td><?= htmlspecialchars(projectLabel(PROJECT_STATUS_LABELS, $project['project_status'] ?? '', 'fr'), ENT_QUOTES, 'UTF-8'); ?></td>
-                                        <td>
-                                            <div class="short-actions">
-                                                <a class="btn btn-ghost" href="project_form.php?id=<?= (int) $project['id']; ?>">Modifier</a>
-                                                <form method="post" action="delete_project.php" onsubmit="return confirm('Supprimer ce projet ?');" style="display:inline;">
-                                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8'); ?>" />
-                                                    <input type="hidden" name="id" value="<?= (int) $project['id']; ?>" />
-                                                    <button type="submit" class="btn btn-primary">Supprimer</button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            <?php else: ?>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th class="col-order">#</th>
+                            <th>Titre</th>
+                            <th>Catégorie</th>
+                            <th>Publication</th>
+                            <th>Avancement</th>
+                            <th class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if ($projects): ?>
+                            <?php foreach ($projects as $project): ?>
+                                <?php $isPublished = $project['status'] === 'published'; ?>
                                 <tr>
-                                    <td colspan="6" style="text-align:center; color: var(--admin-dim);">Aucun projet enregistré pour le moment.</td>
+                                    <td class="col-order" data-label="Ordre"><?= (int) ($project['display_order'] ?? 0); ?></td>
+                                    <td data-label="Titre"><strong><?= htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
+                                    <td data-label="Catégorie"><?= htmlspecialchars(projectLabel(CATEGORY_LABELS, $project['category'], 'fr'), ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td data-label="Publication">
+                                        <span class="pill <?= $isPublished ? 'pill-ok' : 'pill-muted'; ?>"><?= $isPublished ? 'Publié' : 'Brouillon'; ?></span>
+                                        <?php if (!empty($project['featured'])): ?><span class="pill pill-accent">En avant</span><?php endif; ?>
+                                    </td>
+                                    <td data-label="Avancement"><?= htmlspecialchars(projectLabel(PROJECT_STATUS_LABELS, $project['project_status'] ?? '', 'fr'), ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td class="col-actions" data-label="Actions">
+                                        <div class="short-actions">
+                                            <a class="btn btn-ghost btn-sm" href="project_form.php?id=<?= (int) $project['id']; ?>">Modifier</a>
+                                            <form method="post" action="delete_project.php" onsubmit="return confirm('Supprimer ce projet ?');">
+                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8'); ?>" />
+                                                <input type="hidden" name="id" value="<?= (int) $project['id']; ?>" />
+                                                <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                                            </form>
+                                        </div>
+                                    </td>
                                 </tr>
-                            <?php endif; ?>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <aside class="panel-box">
-                <div class="panel-header">
-                    <h3>Outils rapides</h3>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:0.75rem;">
-                    <a class="btn btn-primary" href="project_form.php">Créer un projet</a>
-                    <a class="btn btn-ghost" href="technologies.php">Gérer les technologies</a>
-                    <a class="btn btn-ghost" href="../index.html">Voir le site</a>
-                </div>
-            </aside>
-        </div>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="6" class="empty-row">Aucun projet enregistré pour le moment.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 </body>
 </html>

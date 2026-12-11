@@ -135,7 +135,7 @@ try {
                                         <?php $img = isHttpUrl($project['image_path']) ? (string) $project['image_path'] : '/' . ltrim((string) $project['image_path'], '/'); ?>
                                         <img src="<?= e($img); ?>" alt="<?= e('Capture d\'écran — ' . $titleFr); ?>" loading="lazy" />
                                     <?php else: ?>
-                                        <span aria-hidden="true"><?= bi(projectLabel(CATEGORY_LABELS, $project['category'], 'fr'), projectLabel(CATEGORY_LABELS, $project['category'], 'en')); ?></span>
+                                        <span class="ph-mono" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($titleFr, 0, 1))); ?></span>
                                     <?php endif; ?>
                                 </div>
 
@@ -148,7 +148,7 @@ try {
                                 <p class="text-dim"><?= bi($project['short_description'], $project['short_description_en'] ?? ''); ?></p>
 
                                 <?php if ($roleFr !== ''): ?>
-                                    <p class="project-role"><strong><?= bi('Mon rôle :', 'My role:'); ?></strong> <?= bi($roleFr, $roleEn); ?></p>
+                                    <p class="project-role"><strong><?= bi('Mon rôle', 'My role'); ?></strong> <?= bi($roleFr, $roleEn); ?></p>
                                 <?php endif; ?>
 
                                 <?php if ($noteFr !== ''): ?>

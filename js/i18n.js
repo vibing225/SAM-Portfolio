@@ -63,7 +63,7 @@ const SAMI18N = (() => {
       "home.cta.text": "Écrivez-moi par e-mail, par téléphone ou sur WhatsApp.",
       "home.cta.btn": "Me contacter",
 
-      "project.role": "Mon rôle :",
+      "project.role": "Mon rôle",
       "project.visit": "Voir le site",
       "project.details": "Voir la fiche",
 
@@ -203,7 +203,7 @@ const SAMI18N = (() => {
       "home.cta.text": "Reach me by email, phone or WhatsApp.",
       "home.cta.btn": "Get in touch",
 
-      "project.role": "My role:",
+      "project.role": "My role",
       "project.visit": "Visit site",
       "project.details": "View details",
 

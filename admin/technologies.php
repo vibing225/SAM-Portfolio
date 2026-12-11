@@ -32,8 +32,8 @@ $flash = getFlash();
         <div class="container nav-shell">
             <a class="brand" href="../index.html">Alpha Moussa <span>Sow</span> <span class="tag tag-dim" style="margin-left:8px;">admin</span></a>
             <div class="admin-actions">
-                <a class="btn btn-ghost" href="dashboard.php">Dashboard</a>
-                <a class="btn btn-primary" href="logout.php">Déconnexion</a>
+                <a class="btn btn-ghost btn-sm" href="dashboard.php">Dashboard</a>
+                <a class="btn btn-ghost btn-sm" href="logout.php">Déconnexion</a>
             </div>
         </div>
     </header>
@@ -50,7 +50,7 @@ $flash = getFlash();
             </div>
         </div>
 
-        <div class="admin-panel">
+        <div class="admin-panel panel-box">
             <?php if ($flash): ?>
                 <div class="alert alert-success">
                     <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8'); ?>
@@ -58,22 +58,22 @@ $flash = getFlash();
             <?php endif; ?>
 
             <div class="table-wrap">
-                <table>
+                <table class="admin-table">
                     <thead>
                         <tr>
                             <th>Nom</th>
                             <th>Logo</th>
                             <th>Statut</th>
                             <th>Ordre</th>
-                            <th>Actions</th>
+                            <th class="col-actions">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if ($techs): ?>
                             <?php foreach ($techs as $tech): ?>
                                 <tr>
-                                    <td><strong><?= htmlspecialchars($tech['name'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
-                                    <td>
+                                    <td data-label="Nom"><strong><?= htmlspecialchars($tech['name'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
+                                    <td data-label="Logo">
                                         <?php if (!empty($tech['logo_url'])): ?>
                                             <img src="<?= htmlspecialchars($tech['logo_url'], ENT_QUOTES, 'UTF-8'); ?>" alt="" style="width:28px; height:28px; object-fit:contain;" />
                                         <?php elseif (!empty($tech['logo_path'])): ?>
@@ -83,15 +83,15 @@ $flash = getFlash();
                                             <span style="color: var(--admin-dim);">Aucun</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td><?= htmlspecialchars($tech['status'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                    <td><?= (int) $tech['sort_order']; ?></td>
-                                    <td>
+                                    <td data-label="Statut"><span class="pill <?= $tech['status'] === 'active' ? 'pill-ok' : 'pill-muted'; ?>"><?= $tech['status'] === 'active' ? 'Active' : 'Inactive'; ?></span></td>
+                                    <td data-label="Ordre"><?= (int) $tech['sort_order']; ?></td>
+                                    <td class="col-actions" data-label="Actions">
                                         <div class="short-actions">
-                                            <a class="btn btn-ghost" href="technology_form.php?id=<?= (int) $tech['id']; ?>">Modifier</a>
+                                            <a class="btn btn-ghost btn-sm" href="technology_form.php?id=<?= (int) $tech['id']; ?>">Modifier</a>
                                             <form method="post" action="delete_technology.php" onsubmit="return confirm('Supprimer cette technologie ?');" style="display:inline;">
                                                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8'); ?>" />
                                                 <input type="hidden" name="id" value="<?= (int) $tech['id']; ?>" />
-                                                <button type="submit" class="btn btn-primary">Supprimer</button>
+                                                <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                                             </form>
                                         </div>
                                     </td>
@@ -99,7 +99,7 @@ $flash = getFlash();
                             <?php endforeach; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="5" style="text-align:center; color: var(--admin-dim);">Aucune technologie enregistrée.</td>
+                                <td colspan="5" class="empty-row">Aucune technologie enregistrée.</td>
                             </tr>
                         <?php endif; ?>
                     </tbody>

@@ -109,7 +109,7 @@ function renderFeaturedProjects() {
 
         const image = project.image_path
           ? `<img src="${escapeHtml(project.image_path)}" alt="" loading="lazy">`
-          : `<span aria-hidden="true">${biText(project.category_label)}</span>`;
+          : `<span class="ph-mono" aria-hidden="true">${escapeHtml(((project.title && project.title.fr) || '?').charAt(0).toUpperCase())}</span>`;
 
         const role = project.role && project.role.fr
           ? `<p class="project-role"><strong>${biKey('project.role')}</strong> ${biText(project.role)}</p>`
@@ -191,6 +191,22 @@ function initSite() {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
 
+/* Cursor-following light on cards (CSS reads --mx / --my). One delegated
+   listener, works for cards injected later (featured projects). */
+function setupCardLight() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const selector = '.card, .story-card, .skill-group, .story-timeline > li, .cta-banner';
+  document.addEventListener('pointermove', (event) => {
+    const card = event.target instanceof Element ? event.target.closest(selector) : null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  }, { passive: true });
+}
+
+document.addEventListener('DOMContentLoaded', setupCardLight);
 document.addEventListener('DOMContentLoaded', initSite);
 document.addEventListener('components:loaded', () => {
   initSite();

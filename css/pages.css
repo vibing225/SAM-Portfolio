@@ -734,3 +734,242 @@ ul.skill-stack { list-style: none; margin: 0; padding: 0; }
 /* Long French words ("professionnelle") must never push the layout wider than the screen */
 .story-layout { grid-template-columns: minmax(0, 1fr); }
 h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+
+/* =====================================================================
+   CARD SYSTEM v2 (2026-12) — one look for every card on the site.
+   Calm surface, 16px radius, hairline border, cursor-following light.
+   Overrides the older per-page card styles above.
+   ===================================================================== */
+:root {
+  --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012)), var(--surface);
+  --card-border: rgba(255, 255, 255, 0.075);
+  --card-border-hover: rgba(232, 163, 61, 0.38);
+  --card-radius: 16px;
+  --card-pad: 1.75rem;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 44px -26px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(232, 163, 61, 0.08);
+}
+
+.card,
+.story-card,
+.skill-group,
+.story-timeline > li,
+.cta-banner,
+.panel-card {
+  position: relative;
+  isolation: isolate;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  padding: var(--card-pad);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-med) var(--ease);
+}
+
+/* Cursor-following light (position set by js/main.js) */
+.card::before,
+.story-card::before,
+.skill-group::before,
+.story-timeline > li::after,
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(232, 163, 61, 0.09), transparent 45%);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease);
+  pointer-events: none;
+}
+.story-card::after { content: none; }
+
+.card:hover,
+.story-card:hover,
+.skill-group:hover,
+.story-timeline > li:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+  background: var(--card-bg);
+}
+.card:hover::before,
+.story-card:hover::before,
+.skill-group:hover::before,
+.story-timeline > li:hover::after,
+.cta-banner:hover::before { opacity: 1; }
+
+/* ---------- Home "what I build" cards ---------- */
+.feature-grid { gap: 1.25rem; }
+.feature-grid .story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.card-index {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.4rem;
+  border-radius: 10px;
+  background: rgba(232, 163, 61, 0.1);
+  border: 1px solid rgba(232, 163, 61, 0.25);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.feature-grid .story-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.feature-grid .story-card p { margin: 0; font-size: 0.95rem; }
+.feature-grid .mini-stat {
+  margin-top: auto;
+  padding: 0.9rem 0 0;
+  border: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+.feature-grid .mini-stat::before { content: "→ "; color: var(--accent); }
+
+/* Eyebrows inside cards: plain mono label, no dot */
+.story-card .eyebrow,
+.project-meta .eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+.story-card .eyebrow::before,
+.project-meta .eyebrow::before { display: none; }
+
+/* ---------- Project cards ---------- */
+.project-grid,
+#featured-projects { gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.project-card { padding: 0.75rem 0.75rem var(--card-pad); gap: 0.85rem; }
+.project-card > :not(.project-image) { margin-inline: calc(var(--card-pad) - 0.75rem); }
+.project-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  margin: 0 0 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 11px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(circle at 25% 20%, rgba(232, 163, 61, 0.18), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(96, 165, 250, 0.14), transparent 55%),
+    #0d1424;
+  overflow: hidden;
+}
+.project-image img { position: absolute; inset: 0; min-height: 0; transition: transform var(--dur-med) var(--ease); }
+.project-card:hover .project-image img { transform: scale(1.03); }
+.ph-mono {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(233, 237, 246, 0.9);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  text-shadow: 0 8px 30px rgba(232, 163, 61, 0.25);
+}
+.ph-label {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.project-title { font-size: 1.3rem; line-height: 1.25; }
+.project-card .text-dim { font-size: 0.95rem; line-height: 1.6; }
+.project-role {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(232, 163, 61, 0.06);
+  border: 1px solid rgba(232, 163, 61, 0.14);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.project-role strong { display: block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+.project-note { font-size: 0.85rem; font-style: normal; }
+.project-note::before { content: "ⓘ "; color: var(--accent); }
+.status-badge { padding: 3px 9px; font-size: 0.68rem; border-color: color-mix(in srgb, currentColor 35%, transparent); background: color-mix(in srgb, currentColor 9%, transparent); }
+.project-details { border-radius: 10px; background: rgba(0, 0, 0, 0.18); border-color: rgba(255, 255, 255, 0.06); }
+.project-card .technology-pill {
+  min-height: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.7rem;
+}
+.project-actions,
+.project-card-actions {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.project-actions .btn,
+.project-card-actions .btn { padding: 0.6rem 1rem; font-size: 0.8rem; }
+
+/* ---------- Skills page ---------- */
+.skills-page { gap: 1.25rem; }
+.skills-page .skill-group { padding: var(--card-pad); }
+.skills-page ul.skill-stack { display: grid; gap: 0.5rem; }
+.skills-page .skill-chip,
+.skills-page .skill-chip.is-used {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.6rem 0.8rem;
+}
+.skills-page .skill-chip:hover { transform: none; border-color: rgba(232, 163, 61, 0.3); background: rgba(232, 163, 61, 0.05); }
+.skills-page .skill-chip .skill-where { padding-left: 28px; }
+.skills-page .skill-chip > .skill-name:first-child { position: relative; padding-left: 14px; }
+.skills-page .skill-chip > .skill-name:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #4ADE80;
+}
+.skills-page .skill-chip > .skill-name:first-child + .skill-where { padding-left: 14px; }
+
+/* ---------- Experience timeline ---------- */
+.story-timeline > li { margin-left: 2.25rem; }
+.story-timeline > li::before { z-index: 1; }
+
+/* ---------- About / contact cards ---------- */
+.value-grid { gap: 1.25rem; }
+.contact-info .card { padding: 1.25rem 1.5rem; }
+.contact-info .card:hover { transform: none; }
+.avatar-frame { border-radius: 20px; border-color: var(--card-border); box-shadow: var(--card-shadow); overflow: hidden; }
+
+/* ---------- CTA banner ---------- */
+.cta-banner {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-color: rgba(232, 163, 61, 0.22);
+  background:
+    radial-gradient(600px circle at 100% 0%, rgba(232, 163, 61, 0.1), transparent 60%),
+    var(--card-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .story-card:hover, .skill-group:hover, .story-timeline > li:hover { transform: none; }
+  .project-card:hover .project-image img { transform: none; }
+}
+.story-timeline > li { overflow: visible; }
