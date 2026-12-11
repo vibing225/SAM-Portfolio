@@ -1,12 +1,88 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=./about.html" />
-  <title>Redirection</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="meta.experience.title">Parcours — Alpha Moussa Sow</title>
+<meta name="description" content="Parcours d'Alpha Moussa Sow : développeur chez Sawa Mind Group (depuis octobre 2026), projets web pour des clients, Licence MIAGE à l'Université Kofi Annan de Guinée (2023–2026)." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/pages.css" />
 </head>
-<body>
-  <p>Redirection vers la page À propos...</p>
+<body data-page="experience">
+
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
+
+<div data-include="header"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="experience.eyebrow">Parcours</span>
+      <h1 data-i18n="experience.title">Expérience et formation</h1>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="container story-layout">
+      <h2 class="reveal reveal-up" data-i18n="experience.work.title">Expérience professionnelle</h2>
+      <ol class="story-timeline">
+        <li class="reveal reveal-left" data-reveal-delay="0">
+          <span class="timeline-date" data-i18n="experience.sawa.date">Octobre 2026 – aujourd'hui</span>
+          <h3 data-i18n="experience.sawa.title">Développeur — Sawa Mind Group</h3>
+          <p class="timeline-place" data-i18n="experience.sawa.place">Conakry, Guinée</p>
+          <ul class="timeline-points">
+            <li data-i18n="experience.sawa.li1">Création et mise en ligne du site de l'entreprise (sawa-mindgroup.com).</li>
+            <li data-i18n="experience.sawa.li2">Analyse des processus métier de l'entreprise et développement de la plateforme Super App, en tant que seul développeur.</li>
+          </ul>
+        </li>
+        <li class="reveal reveal-left" data-reveal-delay="100">
+          <span class="timeline-date" data-i18n="experience.clients.date">Depuis 2023</span>
+          <h3 data-i18n="experience.clients.title">Projets web pour des clients, en indépendant</h3>
+          <p class="timeline-place" data-i18n="experience.clients.place">Conakry, Guinée</p>
+          <ul class="timeline-points">
+            <li data-i18n="experience.clients.li1">SamiSpa : site de réservation en ligne pour un spa.</li>
+            <li data-i18n="experience.clients.li2">Amore Mio : site d'un glacier artisanal (en cours de finalisation).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2 class="reveal reveal-up" data-i18n="experience.edu.title">Formation</h2>
+      <ol class="story-timeline">
+        <li class="reveal reveal-left" data-reveal-delay="0">
+          <span class="timeline-date" data-i18n="experience.miage.date">2023 – 2026</span>
+          <h3 data-i18n="experience.miage.title">Licence MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises)</h3>
+          <p class="timeline-place" data-i18n="experience.miage.place">Université Kofi Annan de Guinée, Conakry</p>
+          <ul class="timeline-points">
+            <li data-i18n="experience.miage.li1">Projet Casa : chef d'équipe (6 étudiants), analyse Merise et développement de la majeure partie de l'application.</li>
+            <li data-i18n="experience.miage.li2">Inter-Département UKAG : chef de projet et principal développeur de la plateforme de la compétition sportive inter-départements de l'université (équipe de 3).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2 class="reveal reveal-up" data-i18n="experience.lang.title">Langues</h2>
+      <div class="card reveal reveal-up">
+        <ul class="plain-list">
+            <li data-i18n="about.lang.fr">Français : langue de scolarité</li>
+            <li data-i18n="about.lang.en">Anglais : courant</li>
+          </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div data-include="footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/includes.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ if (!adminIsLoggedIn()) {
 }
 
 $pdo = getDbConnection();
-$projectsStmt = $pdo->prepare('SELECT * FROM projects ORDER BY created_at DESC');
+$projectsStmt = $pdo->prepare('SELECT * FROM projects ORDER BY display_order ASC, created_at DESC');
 $projectsStmt->execute();
 $projects = $projectsStmt->fetchAll();
 
@@ -87,7 +87,9 @@ $flash = getFlash();
                             <tr>
                                 <th>Titre</th>
                                 <th>Catégorie</th>
-                                <th>Statut</th>
+                                <th>Ordre</th>
+                                <th>Publication</th>
+                                <th>Avancement</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -96,8 +98,10 @@ $flash = getFlash();
                                 <?php foreach ($projects as $project): ?>
                                     <tr>
                                         <td><strong><?= htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
-                                        <td><?= htmlspecialchars($project['category'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                        <td><?= htmlspecialchars($project['status'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                        <td><?= htmlspecialchars(projectLabel(CATEGORY_LABELS, $project['category'], 'fr'), ENT_QUOTES, 'UTF-8'); ?></td>
+                                        <td><?= (int) ($project['display_order'] ?? 0); ?></td>
+                                        <td><?= $project['status'] === 'published' ? 'Publié' : 'Brouillon'; ?><?= !empty($project['featured']) ? ' · en avant' : ''; ?></td>
+                                        <td><?= htmlspecialchars(projectLabel(PROJECT_STATUS_LABELS, $project['project_status'] ?? '', 'fr'), ENT_QUOTES, 'UTF-8'); ?></td>
                                         <td>
                                             <div class="short-actions">
                                                 <a class="btn btn-ghost" href="project_form.php?id=<?= (int) $project['id']; ?>">Modifier</a>
@@ -112,7 +116,7 @@ $flash = getFlash();
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="4" style="text-align:center; color: var(--admin-dim);">Aucun projet enregistré pour le moment.</td>
+                                    <td colspan="6" style="text-align:center; color: var(--admin-dim);">Aucun projet enregistré pour le moment.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

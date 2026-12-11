@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/app.php';
+require_once __DIR__ . '/includes/DatabaseInstaller.php';
 
 if (setupIsComplete()) {
     redirect('admin/login.php');
@@ -63,8 +64,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'Impossible d\'écrire le fichier de configuration. Vérifiez les droits du serveur.';
             } else {
                 @chmod($envPath, 0600);
-                file_put_contents(__DIR__ . '/.setup-complete', date('c') . PHP_EOL, LOCK_EX);
-                $success = true;
+                try {
+                    // Create the database, tables and real projects (was missing:
+                    // the admin crashed with "Unknown database").
+                    DatabaseInstaller::install($envData['DB_HOST'], $envData['DB_NAME'], $envData['DB_USER'], $envData['DB_PASS']);
+                    file_put_contents(__DIR__ . '/.setup-complete', date('c') . PHP_EOL, LOCK_EX);
+                    $success = true;
+                } catch (Throwable $e) {
+                    $error = 'Le compte admin est enregistré, mais la base de données n\'a pas pu être créée : '
+                        . $e->getMessage()
+                        . ' — vérifiez DB_HOST / DB_NAME / DB_USER / DB_PASS dans .env (MySQL doit être démarré), puis rechargez cette page.';
+                }
             }
         }
     }

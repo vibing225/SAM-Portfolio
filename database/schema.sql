@@ -3,17 +3,28 @@ USE portfolio_db;
 
 CREATE TABLE IF NOT EXISTS projects (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(150) NOT NULL,
+    title VARCHAR(150) NOT NULL,                -- French title
+    title_en VARCHAR(150) DEFAULT NULL,
     slug VARCHAR(180) NOT NULL UNIQUE,
-    category ENUM('Web', 'Mobile', 'Gestion', 'Autres') NOT NULL,
-    short_description TEXT NOT NULL,
-    description TEXT NOT NULL,
+    category ENUM('business-site', 'booking-system', 'digital-menu', 'django-app', 'laravel-app', 'other') NOT NULL DEFAULT 'other',
+    short_description TEXT NOT NULL,            -- French
+    short_description_en TEXT DEFAULT NULL,
+    description TEXT NOT NULL,                  -- French
+    description_en TEXT DEFAULT NULL,
+    problem_fr TEXT DEFAULT NULL,
+    problem_en TEXT DEFAULT NULL,
+    solution_fr TEXT DEFAULT NULL,
+    solution_en TEXT DEFAULT NULL,
+    role_fr VARCHAR(255) DEFAULT NULL,
+    role_en VARCHAR(255) DEFAULT NULL,
     technologies TEXT DEFAULT NULL,
     project_url VARCHAR(255) DEFAULT NULL,
     github_url VARCHAR(255) DEFAULT NULL,
     image_path VARCHAR(255) DEFAULT NULL,
-    status ENUM('draft', 'published') NOT NULL DEFAULT 'draft',
+    status ENUM('draft', 'published') NOT NULL DEFAULT 'draft',              -- publication
+    project_status ENUM('completed', 'near-completion', 'in-progress') NOT NULL DEFAULT 'completed', -- real progress
     featured TINYINT(1) NOT NULL DEFAULT 0,
+    display_order INT UNSIGNED NOT NULL DEFAULT 100,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -49,93 +60,4 @@ ON DUPLICATE KEY UPDATE
     status = VALUES(status),
     sort_order = VALUES(sort_order);
 
-INSERT INTO projects (
-    title,
-    slug,
-    category,
-    short_description,
-    description,
-    technologies,
-    project_url,
-    github_url,
-    image_path,
-    status,
-    featured
-)
-VALUES
-(
-    'Amogemio Website',
-    'amogemio-website',
-    'Web',
-    'Site vitrine moderne pour une marque en croissance.',
-    'Projet de site vitrine à venir — la description détaillée sera ajoutée depuis le panneau d\'administration une fois les informations complètes validées.',
-    'HTML, CSS, JavaScript, PHP',
-    '#',
-    '#',
-    NULL,
-    'published',
-    1
-),
-(
-    'Brasserie Artemis',
-    'brasserie-artemis',
-    'Web',
-    'Site institutionnel et événementiel pour une brasserie.',
-    'Projet réel de site de brasserie — description courte à compléter selon la version finale du projet.',
-    'HTML, CSS, JavaScript, Bootstrap',
-    '#',
-    '#',
-    NULL,
-    'published',
-    1
-),
-(
-    'SamiSpa',
-    'samispa',
-    'Web',
-    'Système de réservation et gestion du parcours client.',
-    'Application de réservation et de prise de rendez-vous à compléter avec les informations officielles du projet.',
-    'PHP, MySQL, JavaScript, Bootstrap',
-    '#',
-    '#',
-    NULL,
-    'published',
-    1
-),
-(
-    'Digital Menus',
-    'digital-menus',
-    'Mobile',
-    'Solution numérique pour menus de restaurants.',
-    'Projet de menu digital pour restaurants — description détaillée à ajouter selon la version finale.',
-    'PHP, MySQL, JavaScript, Responsive Design',
-    '#',
-    '#',
-    NULL,
-    'published',
-    0
-),
-(
-    'Gestion_Immo',
-    'gestion-immo',
-    'Gestion',
-    'Plateforme de gestion immobilière développée en Django.',
-    'Projet académique de gestion immobilière — détails à finaliser via le back-office administrateur du site.',
-    'Python, Django, SQL, HTML, CSS',
-    '#',
-    '#',
-    NULL,
-    'published',
-    0
-)
-ON DUPLICATE KEY UPDATE
-    title = VALUES(title),
-    category = VALUES(category),
-    short_description = VALUES(short_description),
-    description = VALUES(description),
-    technologies = VALUES(technologies),
-    project_url = VALUES(project_url),
-    github_url = VALUES(github_url),
-    image_path = VALUES(image_path),
-    status = VALUES(status),
-    featured = VALUES(featured);
+-- Projects are seeded from database/seed_projects_2026-12.sql (real projects only).

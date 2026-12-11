@@ -60,7 +60,30 @@ date_default_timezone_set((string) env('APP_TIMEZONE', 'Africa/Conakry'));
 
 const APP_NAME = 'Alpha Moussa Sow Portfolio';
 const ADMIN_USERNAME = 'admin';
-const ALLOWED_CATEGORIES = ['Web', 'Mobile', 'Gestion', 'Autres'];
+const ALLOWED_CATEGORIES = ['business-site', 'booking-system', 'digital-menu', 'django-app', 'laravel-app', 'other'];
+const ALLOWED_PROJECT_STATUSES = ['completed', 'near-completion', 'in-progress'];
+
+const CATEGORY_LABELS = [
+    'business-site' => ['fr' => 'Site vitrine', 'en' => 'Business website'],
+    'booking-system' => ['fr' => 'Site de réservation', 'en' => 'Booking website'],
+    'digital-menu' => ['fr' => 'Menu digital', 'en' => 'Digital menu'],
+    'django-app' => ['fr' => 'Application Django', 'en' => 'Django app'],
+    'laravel-app' => ['fr' => 'Application Laravel', 'en' => 'Laravel app'],
+    'other' => ['fr' => 'Autre', 'en' => 'Other'],
+];
+
+const PROJECT_STATUS_LABELS = [
+    'completed' => ['fr' => 'Terminé', 'en' => 'Completed'],
+    'near-completion' => ['fr' => 'En cours de finalisation', 'en' => 'Near completion'],
+    'in-progress' => ['fr' => 'En développement', 'en' => 'In progress'],
+];
+
+/** Label for a category / project status in the given language ('fr' | 'en'). */
+function projectLabel(array $labels, ?string $key, string $lang): string
+{
+    $key = (string) $key;
+    return $labels[$key][$lang] ?? $labels[$key]['fr'] ?? $key;
+}
 
 function setupIsComplete(): bool
 {

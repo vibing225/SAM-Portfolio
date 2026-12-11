@@ -6,13 +6,11 @@
    =========================================================== */
 
 function syncNavState() {
-  const pagePath = window.location.pathname.split('/').pop() || 'index.html';
+  // Each page declares <body data-page="home|about|experience|skills|projects|contact">.
+  const page = document.body.dataset.page || '';
 
   document.querySelectorAll('.nav-link, .bottom-nav-item').forEach((link) => {
-    const href = link.getAttribute('href') || '';
-    const hrefPage = href.split('/').pop() || 'index.html';
-    const isActive = hrefPage === pagePath;
-
+    const isActive = page !== '' && link.dataset.nav === page;
     link.classList.toggle('active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'page');
@@ -29,6 +27,18 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/\"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+/* Second copy of the marquee items only exists for the seamless loop:
+   hidden from screen readers. Shared with js/techs.js. */
+function duplicateMarquee(track) {
+  Array.from(track.children).forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.classList.add('marquee-clone');
+    track.appendChild(clone);
+  });
+  track.dataset.cloned = 'true';
 }
 
 function setupRevealObserver() {
@@ -53,79 +63,82 @@ function setupRevealObserver() {
   revealEls.forEach((el) => observer.observe(el));
 }
 
+/* Bilingual text: both versions are rendered, CSS shows the active language. */
+function biText(value) {
+  const fr = (value && value.fr) || '';
+  const en = (value && value.en) || '';
+  if (!en || en === fr) return escapeHtml(fr);
+  return `<span class="i18n-fr" lang="fr">${escapeHtml(fr)}</span><span class="i18n-en" lang="en">${escapeHtml(en)}</span>`;
+}
+
+function biKey(key) {
+  const dict = window.SAMI18N ? window.SAMI18N.dict : null;
+  if (!dict) return '';
+  return biText({ fr: dict.fr[key], en: dict.en[key] });
+}
+
 function renderFeaturedProjects() {
+  const section = document.querySelector('#featured-section');
   const container = document.querySelector('#featured-projects');
-  if (!container) return;
+  if (!section || !container || container.dataset.loaded) return;
+  container.dataset.loaded = 'true';
 
-  const isProjectsPage = window.location.pathname.includes('/projects/');
-  const apiUrl = isProjectsPage ? '../api/projects.php?featured=1&limit=3' : 'api/projects.php?featured=1&limit=3';
+  const hideSection = () => { section.hidden = true; };
 
-  fetch(apiUrl)
+  fetch('api/projects.php?featured=1&limit=3', { headers: { Accept: 'application/json' } })
     .then((response) => {
       if (!response.ok) throw new Error('Failed to load featured projects');
       return response.json();
     })
     .then((payload) => {
-      const projects = Array.isArray(payload.projects) ? payload.projects : [];
+      const projects = Array.isArray(payload.projects) ? payload.projects.slice(0, 3) : [];
       if (!projects.length) {
-        container.innerHTML = `
-          <div class="placeholder-card reveal reveal-up">
-            <span class="eyebrow">03</span>
-            <div class="skeleton-block w-80" style="margin-top:1rem;"></div>
-            <div class="skeleton-block w-60"></div>
-            <div class="skeleton-block w-40"></div>
-          </div>
-        `;
-        setupRevealObserver();
+        hideSection();
         return;
       }
 
-      container.innerHTML = projects.slice(0, 3).map((project, index) => {
-        const techs = (project.technologies || 'HTML, CSS, JavaScript')
+      container.innerHTML = projects.map((project, index) => {
+        const techs = String(project.technologies || '')
           .split(',')
           .map((item) => item.trim())
           .filter(Boolean)
-          .slice(0, 4);
+          .slice(0, 5);
 
-        const projectUrl = /^https?:\/\//i.test(project.project_url || '')
-          ? project.project_url
-          : 'projects/index.php';
+        const isExternal = /^https?:\/\//i.test(project.project_url || '');
+        const link = isExternal ? project.project_url : 'projects/index.php';
 
-        const normalizedImage = project.image_path
-          ? (project.image_path.startsWith('http') ? project.image_path : '/' + String(project.image_path).replace(/^\/+/, ''))
+        const image = project.image_path
+          ? `<img src="${escapeHtml(project.image_path)}" alt="" loading="lazy">`
+          : `<span aria-hidden="true">${biText(project.category_label)}</span>`;
+
+        const role = project.role && project.role.fr
+          ? `<p class="project-role"><strong>${biKey('project.role')}</strong> ${biText(project.role)}</p>`
           : '';
 
-        const image = normalizedImage
-          ? `<img src="${escapeHtml(normalizedImage)}" alt="${escapeHtml(project.title)}" style="width:100%; height:100%; object-fit:cover; display:block;">`
-          : `<span>${escapeHtml(project.category || 'Projet')}</span>`;
-
         return `
-          <article class="story-card reveal reveal-up" data-reveal-delay="${index * 100}">
-            <div class="project-image" style="margin-bottom: 1rem; min-height: 180px; border-radius: 16px; background: linear-gradient(135deg, rgba(232,163,61,0.15), rgba(59,130,246,0.12)); border: 1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; overflow:hidden;">
-              ${image}
+          <article class="story-card project-card reveal reveal-up" data-reveal-delay="${index * 100}">
+            <div class="project-image">${image}</div>
+            <div class="project-meta">
+              <span class="eyebrow">${biText(project.category_label)}</span>
+              <span class="status-badge status-${escapeHtml(project.project_status)}">${biText(project.project_status_label)}</span>
             </div>
-            <span class="eyebrow">${escapeHtml(project.category || 'Projet')}</span>
-            <h3 style="margin-top:0.5rem; margin-bottom:0.6rem;">${escapeHtml(project.title)}</h3>
-            <p class="text-dim" style="margin-bottom:1rem;">${escapeHtml(project.short_description || 'Description à venir.')}</p>
-            <div class="technology-pills">${techs.map((technology) => `<span class="technology-pill">${escapeHtml(technology)}</span>`).join('')}</div>
-            <div class="project-card-actions"><a class="btn btn-primary" href="${escapeHtml(projectUrl)}"${/^https?:\/\//i.test(projectUrl) ? ' target="_blank" rel="noopener noreferrer"' : ''}>Voir le projet</a></div>
+            <h3 class="project-title">${biText(project.title)}</h3>
+            <p class="text-dim">${biText(project.short_description)}</p>
+            ${role}
+            ${techs.length ? `<ul class="technology-pills" aria-label="Technologies">${techs.map((tech) => `<li class="technology-pill">${escapeHtml(tech)}</li>`).join('')}</ul>` : ''}
+            <div class="project-card-actions">
+              <a class="btn btn-primary" href="${escapeHtml(link)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${biKey(isExternal ? 'project.visit' : 'project.details')}</a>
+            </div>
           </article>
         `;
       }).join('');
 
+      section.hidden = false;
       setupRevealObserver();
     })
     .catch((error) => {
       console.error('Featured projects error:', error);
-      container.innerHTML = `
-        <div class="placeholder-card reveal reveal-up">
-          <span class="eyebrow">03</span>
-          <div class="skeleton-block w-80" style="margin-top:1rem;"></div>
-          <div class="skeleton-block w-60"></div>
-          <div class="skeleton-block w-40"></div>
-        </div>
-      `;
-      setupRevealObserver();
+      hideSection();
     });
 }
 
@@ -139,21 +152,10 @@ function initSite() {
   /* ---------- Marquee: duplicate track content for seamless loop ---------- */
   document.querySelectorAll('.marquee-track').forEach((track) => {
     if (track.dataset.cloned) return;
-    track.innerHTML += track.innerHTML;
-    track.dataset.cloned = 'true';
+    duplicateMarquee(track);
   });
 
-  /* ---------- Projects filter tabs (visual only at skeleton stage) ---------- */
-  const filterTabs = document.querySelectorAll('.filter-tab');
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      filterTabs.forEach((t) => t.setAttribute('aria-pressed', 'false'));
-      tab.setAttribute('aria-pressed', 'true');
-      // Real filtering wired once the Projects grid is populated from MySQL.
-    });
-  });
-
-  /* ---------- Contact form: lightweight client-side validation (visual only) ---------- */
+  /* ---------- Contact form: client-side validation, then opens the mail app ---------- */
   const contactForm = document.querySelector('#contact-form');
   if (contactForm) {
     const statusEl = contactForm.querySelector('.form-status');
@@ -177,7 +179,7 @@ function initSite() {
 
       if (statusEl) {
         statusEl.hidden = false;
-        statusEl.textContent = '✓ Votre client mail va s’ouvrir pour envoyer le message.';
+        statusEl.textContent = window.SAMI18N ? window.SAMI18N.t('contact.form.status') : '';
       }
     });
   }
@@ -190,4 +192,10 @@ function initSite() {
 }
 
 document.addEventListener('DOMContentLoaded', initSite);
-document.addEventListener('components:loaded', initSite);
+document.addEventListener('components:loaded', () => {
+  initSite();
+  // Header/footer arrive after DOMContentLoaded: refresh nav state and footer year.
+  syncNavState();
+  const yearEl = document.querySelector('#current-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+});

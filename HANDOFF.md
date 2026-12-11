@@ -14,8 +14,15 @@ Cursor/Windsurf knows exactly what exists, why, and what's left.
   decision below)
 - **Status:** Completed a Licence 3 in MIAGE (Méthodes Informatiques
   Appliquées à la Gestion des Entreprises) at Université Kofi Annan de
-  Guinée, 2023–2026. Transitioning from student to professional — targeting
-  internships, junior dev roles, and freelance/client work.
+  Guinée, Conakry, 2023–2026. **Since October 2026: Développeur at Sawa
+  Mind Group, Conakry** (built and launched sawa-mindgroup.com; analysed the
+  company's business processes and is the sole developer of the Super App
+  platform). Still does client web work independently.
+- **Languages:** French (langue de scolarité), English (courant). No
+  certificates listed.
+- **Audiences (2026-12):** recruiters/clients, **and French university
+  admissions reviewers (Campus France, Licence MIAGE / informatique)** — the
+  site must look finished, accurate and be in correct French in FR mode.
 - **Positioning line:** "MIAGE Web & Information Systems Developer" /
   "Développeur Web & Systèmes d'Information, formation MIAGE"
 - **Narrative arc:** Student → practical builder → independent developer →
@@ -36,13 +43,22 @@ explicit instruction:
   "J'ai réalisé…"), because it's his own site talking about himself.
 
 ### Confirmed real projects (the ONLY ones allowed in the Projects section)
-| Project | Type | Status |
-|---|---|---|
-| Amogemio Website | Business site | Almost finished / near completion |
-| Brasserie Artemis | Business/brewery website | Real, completed |
-| SamiSpa | Booking/reservation system | Real, completed |
-| Digital Menus | Digital menu solutions for restaurants | Real, completed |
-| Gestion_Immo | Django/Python real-estate rental platform | Real, academic/practical project |
+| # | Project | Category | Status | Featured | Role |
+|---|---|---|---|---|---|
+| 1 | Super App — Sawa Mind Group | django-app | in-progress (test version planned Jan 2027) | yes | Sole developer — business process analysis, design, development |
+| 2 | Site de Sawa Mind Group (sawa-mindgroup.com) | business-site | completed | no | Design, development, deployment, alone |
+| 3 | Inter-Département UKAG | laravel-app | in-progress (service planned for the 2027 edition) | yes | Project lead and main developer, team of 3 |
+| 4 | Casa (repo Gestion_Immo — formerly "Gestion_Immo"/"Kasa") | django-app | completed (academic, no longer online) | yes | Team lead (6 students), Merise analysis, most of the development |
+| 5 | Amore Mio (formerly listed as "Amogemio Website") | business-site | near-completion | no | Sole developer (only contributor on GitHub amoreV2) |
+| 6 | Menu digital (démo) — menu-le-patio | digital-menu | completed — **demo**, static site | no | Sole developer |
+| 7 | SamiSpa (repo: spawebsite — confirmed by Alpha) | booking-system | completed | no | Sole developer |
+
+Source of truth for the texts: `database/seed_projects_2026-12.sql`.
+Alpha (2026-12-11): on every project he either worked alone or was the
+team leader. SamiSpa = GitHub repo `spawebsite` (PHP, PHPMailer, HTML, CSS,
+JS; bookings in a JSON file; admin dashboard). **Brasserie Artemis / Artemus
+is NOT to be shown in the portfolio** (decision 2026-12-11) — the seed sets
+it to draft.
 
 **Never** show as portfolio work: old CV filler like "Plateforme
 Immobilière & Réservation," "Application de Gestion de Plannings,"
@@ -55,13 +71,18 @@ section, never mixed with finished work, and only if explicitly requested.
 
 ### Contact info (real, verified — use only this)
 - Location: Conakry, Guinée
-- Email: 22nysam@gmail.com
+- Email: 22mysam@gmail.com (confirmed by Alpha, 2026-12-11 — the old
+  22nysam@ in this file was a typo)
 - Phone: +224 612522199
 
 ### Technical profile
-- **Core:** HTML, CSS, JavaScript, Bootstrap, PHP, SQL, MySQL, Python
-- **Frameworks:** Django (used in project), Laravel (learning — don't
-  overstate)
+All of these are "used in project" — none is "learning" anymore:
+- **Interface:** HTML, CSS, JavaScript, Bootstrap, Tailwind CSS (Super App),
+  HTMX (Super App)
+- **Back-end:** PHP, Python, Django (Super App, Casa), Laravel
+  (Inter-Département UKAG — no longer "learning")
+- **Data / methods:** MySQL, PostgreSQL (Super App), Merise MCD/MLD (Casa)
+- **Testing:** pytest (Super App)
 - **Tools/deployment:** Git/GitHub, VS Code, Netlify, AlwaysData, FileZilla,
   WinSCP, AI-assisted dev tools (fine to acknowledge as part of the
   workflow, not a replacement for understanding the code)
@@ -146,13 +167,15 @@ under `prefers-reduced-motion`.
 
 ```
 Portfolio/
-├── index.html            Home — hero, tech marquee, featured project
-│                          skeletons, CTA banner
+├── index.html            Home — hero, tech marquee (DB-driven), 4 "what I
+│                          build" cards, featured projects from the DB
+│                          (hidden when none is featured), CTA banner
 ├── about.html             About — MIAGE journey, first-person narrative
-├── skills.html            Skills — grouped by Frontend/Backend/DB/
-│                          Frameworks/Tools, icon chips, "used in project"
-│                          vs "learning" labels (not percentage bars)
-├── experience.html        Experience — animated vertical timeline
+├── skills.html            Skills — the ONLY detailed tech grouping (4
+│                          groups), each chip names the project it was used
+│                          in; "used in project" / "learning" labels
+├── experience.html        Parcours — work experience (newest first),
+│                          education, languages
 ├── contact.html            Contact — info cards + form (client-side only)
 ├── projects/
 │   └── index.html         Projects — filter tabs (visual only so far) +
@@ -229,6 +252,35 @@ Portfolio/
 
 ---
 
+**Session 4 — 2026-12 update (Campus France readiness):**
+- Projects: DB migration `database/migration_2026-12_projects_bilingual.sql`
+  (adds `title_en`, `short_description_en`, `description_en`,
+  `problem_fr/en`, `solution_fr/en`, `role_fr/en`, `project_status`,
+  `display_order`; categories become business-site / booking-system /
+  digital-menu / django-app / laravel-app / other). `featured` already
+  existed. Seed `database/seed_projects_2026-12.sql` (8 real projects,
+  idempotent, matched on slug; unconfirmed rows set to draft).
+- Column conventions: `title` / `short_description` / `description` = FR;
+  `description` is used as a short "note" (status/context) on the card;
+  `status` = publication (draft/published), `project_status` = real progress.
+- Projects page: status badge + role on every card that has one, problem /
+  solution in a collapsible block, filters only for categories that have
+  projects, FR/EN via `.i18n-fr` / `.i18n-en` spans.
+- Admin form/dashboard: all new fields; the slug is now kept on edit (it is
+  the key used by the seed files).
+- Home: placeholder note removed; featured projects loaded from the API and
+  the section is hidden if none; duplicate skills list removed (now only on
+  skills.html); "Approche" card → « Licence MIAGE · Développeur chez Sawa
+  Mind Group ».
+- skills.html and experience.html are real pages again (they were
+  redirects) and are in the nav (6 entries, also in the mobile bar).
+- i18n: every visible string on public pages has FR + EN; header/footer are
+  now translated (they were injected after translation ran); `<title>`
+  follows the language; FR proofread (elision, agreement, « e-mail »).
+- Accessibility: marquee icons decorative (alt="" aria-hidden), duplicated
+  marquee items aria-hidden, skip link translated and `#main` on every page,
+  active nav item fixed (was never highlighted).
+
 ## 6. What's next (in spec order)
 
 The original 11-step build sequence from the build spec, with status:
@@ -238,13 +290,9 @@ The original 11-step build sequence from the build spec, with status:
 3. ✅ Animation system (scroll-reveal, marquee, transitions) — plus the
    extra motion added in session 2
 4. ✅ Bilingual FR/EN toggle system
-5. ⬜ **MySQL schema + PHP backend for Projects** — schema is fully spec'd
-   in §7, not yet implemented
-6. ⬜ **Public Projects page pulling from DB** — replace the placeholder
-   card in `projects/index.html` with a PHP loop; wire the filter tabs to
-   actually filter by `category`
-7. ⬜ **Admin panel: auth, dashboard, CRUD** — see §7 for the full spec;
-   `admin/index.html` is a shell only
+5. ✅ MySQL schema + PHP backend for Projects (see §7 for the real schema)
+6. ✅ Public Projects page pulling from DB, with working category filters
+7. ✅ Admin panel: auth, dashboard, CRUD (projects + technologies)
 8. ⬜ **Contact form wiring** — currently client-side validation only
    (`js/main.js`), no server-side handler
 9. ⬜ **Accessibility pass** — a first pass is already in (see §5), but
@@ -269,21 +317,20 @@ The original 11-step build sequence from the build spec, with status:
 
 **Scope: Projects only.** Nothing else on the site is admin-editable.
 
-### `projects` table
+### `projects` table (as implemented — see database/schema.sql)
 ```
-id (PK)
-title_fr, title_en
-category (business site / booking system / digital menu / django app / other)
-description_fr, description_en
-problem_fr, problem_en
-solution_fr, solution_en
-tech_stack (comma-separated or JSON)
-role
-screenshot_url
-live_url (nullable)
-github_url (nullable)
-status (completed / near-completion / in-progress) -- must reflect true status
-display_order
+id, slug (UNIQUE, stable key)
+title (FR), title_en
+category ENUM(business-site, booking-system, digital-menu, django-app, laravel-app, other)
+short_description (FR), short_description_en
+description (FR, short note: status/context), description_en
+problem_fr, problem_en, solution_fr, solution_en
+role_fr, role_en
+technologies (comma-separated)
+image_path (screenshot), project_url, github_url
+status ENUM(draft, published)                          -- publication
+project_status ENUM(completed, near-completion, in-progress) -- must reflect true status
+featured (home page), display_order
 created_at, updated_at
 ```
 

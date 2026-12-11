@@ -29,7 +29,7 @@ try {
         $sql .= ' AND featured = 1';
     }
 
-    $sql .= ' ORDER BY featured DESC, created_at DESC LIMIT :limit';
+    $sql .= ' ORDER BY display_order ASC, featured DESC, created_at DESC LIMIT :limit';
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindValue(':status', 'published', PDO::PARAM_STR);
@@ -52,13 +52,27 @@ try {
 
     echo json_encode([
         'projects' => array_map(static function (array $project) use ($normalizeImagePath): array {
+            $fr = static fn(string $col): string => trim((string) ($project[$col] ?? ''));
+            $en = static fn(string $col, string $fallback): string => trim((string) ($project[$col] ?? '')) !== ''
+                ? trim((string) $project[$col])
+                : trim((string) ($project[$fallback] ?? ''));
+
             return [
                 'id' => (int) ($project['id'] ?? 0),
-                'title' => (string) ($project['title'] ?? ''),
                 'slug' => (string) ($project['slug'] ?? ''),
                 'category' => (string) ($project['category'] ?? ''),
-                'short_description' => (string) ($project['short_description'] ?? ''),
-                'description' => (string) ($project['description'] ?? ''),
+                'category_label' => [
+                    'fr' => projectLabel(CATEGORY_LABELS, $project['category'] ?? '', 'fr'),
+                    'en' => projectLabel(CATEGORY_LABELS, $project['category'] ?? '', 'en'),
+                ],
+                'project_status' => (string) ($project['project_status'] ?? ''),
+                'project_status_label' => [
+                    'fr' => projectLabel(PROJECT_STATUS_LABELS, $project['project_status'] ?? '', 'fr'),
+                    'en' => projectLabel(PROJECT_STATUS_LABELS, $project['project_status'] ?? '', 'en'),
+                ],
+                'title' => ['fr' => $fr('title'), 'en' => $en('title_en', 'title')],
+                'short_description' => ['fr' => $fr('short_description'), 'en' => $en('short_description_en', 'short_description')],
+                'role' => ['fr' => $fr('role_fr'), 'en' => $en('role_en', 'role_fr')],
                 'technologies' => (string) ($project['technologies'] ?? ''),
                 'project_url' => (string) ($project['project_url'] ?? ''),
                 'github_url' => (string) ($project['github_url'] ?? ''),

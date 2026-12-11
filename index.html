@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Alpha Moussa Sow — MIAGE Web &amp; Information Systems Developer</title>
-<meta name="description" content="Portfolio d'Alpha Moussa Sow — développeur web et systèmes d'information, formation MIAGE." />
+<title data-i18n="meta.home.title">Alpha Moussa Sow — Développeur web et systèmes d'information</title>
+<meta name="description" content="Portfolio d'Alpha Moussa Sow — développeur web et systèmes d'information, Licence MIAGE, développeur chez Sawa Mind Group à Conakry." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/pages.css" />
 </head>
-<body>
+<body data-page="home">
 
-<a class="skip-link" href="#main">Aller au contenu</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
 
 <div data-include="header"></div>
 
@@ -27,8 +27,8 @@
     <div class="container">
       <div class="hero-copy">
         <span class="eyebrow" data-i18n="hero.eyebrow">Portfolio — Alpha Moussa Sow</span>
-        <h1 data-i18n="hero.title">Développeur Web &amp; Systèmes d'Information, formation MIAGE</h1>
-        <p class="lead" data-i18n="hero.lead">Je conçois des solutions numériques concrètes — sites, applications et systèmes de gestion — à la croisée du développement web et de l'informatique de gestion.</p>
+        <h1 data-i18n="hero.title">Développeur web et systèmes d'information, formation MIAGE</h1>
+        <p class="lead" data-i18n="hero.lead">Développeur chez Sawa Mind Group à Conakry, je conçois des applications web, des plateformes métier et des sites. J'analyse d'abord les processus, puis je développe l'outil qui y répond.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="projects/index.php" data-i18n="hero.cta.projects">Voir les projets</a>
           <a class="btn btn-ghost" href="contact.html" data-i18n="hero.cta.contact">Me contacter</a>
@@ -74,107 +74,75 @@
     </div>
   </section>
 
-  <div class="marquee" aria-label="Technologies utilisées">
-    <span class="visually-hidden" data-i18n="marquee.eyebrow">Outils &amp; technologies</span>
-    <div class="marquee-track" id="tech-marquee-track">
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" /> HTML5</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" /> CSS3</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" /> JavaScript</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" /> Bootstrap</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" /> PHP</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" /> MySQL</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" /> Python</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" /> Django</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" /> Laravel</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" /> Git</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" /> GitHub</span>
-      <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" /> VS Code</span>
-    </div>
-  </div>
+  <section class="marquee" aria-labelledby="marquee-title">
+    <h2 id="marquee-title" class="visually-hidden" data-i18n="marquee.label">Technologies utilisées</h2>
+    <ul class="marquee-track" id="tech-marquee-track">
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />HTML5</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />CSS3</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />JavaScript</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />Bootstrap</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />Tailwind CSS</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/htmx/htmx-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />HTMX</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />PHP</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />Python</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />Django</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />Laravel</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />MySQL</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />PostgreSQL</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytest/pytest-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />pytest</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />Git</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />GitHub</li>
+      <li class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />VS Code</li>
+    </ul>
+  </section>
 
   <section class="home-spotlight">
     <div class="container">
       <div class="section-head reveal reveal-up">
-        <span class="eyebrow" data-i18n="home.featured.eyebrow">Travaux</span>
-        <h2 data-i18n="home.featured.title">Ce que je construis</h2>
+        <span class="eyebrow" data-i18n="home.work.eyebrow">Ce que je fais</span>
+        <h2 data-i18n="home.work.title">Ce que je construis</h2>
       </div>
 
       <div class="feature-grid">
         <article class="story-card reveal reveal-up" data-reveal-delay="0">
-          <span class="eyebrow">Frontend</span>
-          <h3>Interfaces nettes et utiles</h3>
-          <p class="text-dim">Je conçois des pages lisibles, rapides et orientées conversion, avec un bon équilibre entre esthétique et clarté.</p>
-          <div class="mini-stat">HTML • CSS • JS</div>
+          <span class="eyebrow" data-i18n="home.card1.eyebrow">Interface</span>
+          <h3 data-i18n="home.card1.title">Des interfaces claires et utiles</h3>
+          <p class="text-dim" data-i18n="home.card1.text">Je conçois des pages lisibles, rapides et adaptées au mobile, avec un bon équilibre entre esthétique et clarté.</p>
+          <div class="mini-stat">HTML · CSS · JavaScript · Tailwind CSS</div>
         </article>
         <article class="story-card reveal reveal-up" data-reveal-delay="100">
-          <span class="eyebrow">Backend</span>
-          <h3>Logique métier</h3>
-          <p class="text-dim">Je mets en place des fonctionnalités utiles pour les organisations : gestion, réservation, contenu dynamique et bons flux de travail.</p>
-          <div class="mini-stat">PHP • Python • SQL</div>
+          <span class="eyebrow" data-i18n="home.card2.eyebrow">Back-end</span>
+          <h3 data-i18n="home.card2.title">Logique métier</h3>
+          <p class="text-dim" data-i18n="home.card2.text">Je développe les fonctionnalités dont une organisation a besoin : gestion, réservation, commandes, rôles et suivi.</p>
+          <div class="mini-stat">PHP · Python · Django · Laravel</div>
         </article>
         <article class="story-card reveal reveal-up" data-reveal-delay="200">
-          <span class="eyebrow">Données</span>
-          <h3>Structures fiables</h3>
-          <p class="text-dim">Je organise les informations pour qu'elles soient claires, exploitable et cohérentes dans les interfaces et les processus.</p>
-          <div class="mini-stat">MySQL • Modélisation</div>
+          <span class="eyebrow" data-i18n="home.card3.eyebrow">Données</span>
+          <h3 data-i18n="home.card3.title">Des données fiables</h3>
+          <p class="text-dim" data-i18n="home.card3.text">J'organise les informations pour qu'elles soient claires et exploitables, et cohérentes dans les interfaces comme dans les processus.</p>
+          <div class="mini-stat">MySQL · PostgreSQL · Merise</div>
         </article>
         <article class="story-card reveal reveal-up" data-reveal-delay="300">
-          <span class="eyebrow">Approche</span>
-          <h3>Résolution de vrai besoin</h3>
-          <p class="text-dim">Je commence par comprendre le problème, puis je choisis la solution la plus simple, durable et utile pour le client.</p>
-          <div class="mini-stat">Stage • Freelance • Junior</div>
+          <span class="eyebrow" data-i18n="home.card4.eyebrow">Approche</span>
+          <h3 data-i18n="home.card4.title">Répondre à un vrai besoin</h3>
+          <p class="text-dim" data-i18n="home.card4.text">Je commence par comprendre le problème, puis je choisis la solution la plus simple, durable et utile pour l'utilisateur.</p>
+          <div class="mini-stat" data-i18n="home.card4.stat">Licence MIAGE · Développeur chez Sawa Mind Group</div>
         </article>
       </div>
 
-      <div class="skills-surface reveal reveal-up" data-reveal-delay="150">
-        <div class="section-head compact">
-          <span class="eyebrow" data-i18n="skills.eyebrow">Compétences</span>
-          <h3 data-i18n="skills.title">Ce que j'utilise, et comment</h3>
-        </div>
-
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h4>Interface & UX</h4>
-            <div class="skill-stack" id="skill-stack-1">
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" />HTML5</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" />CSS3</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" />JavaScript</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" />Bootstrap</span>
-            </div>
-            <p>Je les utilise pour construire des interfaces lisibles, réactives et plus faciles à utiliser.</p>
-          </div>
-
-          <div class="skill-group">
-            <h4>Backend & business logic</h4>
-            <div class="skill-stack" id="skill-stack-2">
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" />PHP</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" />Python</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" />Django</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" />Laravel</span>
-            </div>
-            <p>Je les emploie pour gérer les données, coordonner les actions et faire tourner les fonctionnalités métier.</p>
-          </div>
-
-          <div class="skill-group">
-            <h4>Data & workflow</h4>
-            <div class="skill-stack" id="skill-stack-3">
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" />MySQL</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" />Git / GitHub</span>
-              <span class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" />VS Code</span>
-              <span class="skill-chip">FileZilla</span>
-            </div>
-            <p>Je les utilise pour organiser le code, gérer les versions, structurer les données et livrer proprement le projet.</p>
-          </div>
-        </div>
+      <div class="featured-projects-more reveal reveal-up">
+        <a class="btn btn-ghost" href="skills.html" data-i18n="home.skills.link">Voir toutes mes compétences</a>
       </div>
 
-      <div class="section-head reveal reveal-up" style="margin-top: var(--space-8);">
-        <span class="eyebrow">Projets</span>
-        <h3>Projets phares</h3>
+      <!-- Filled from the database (api/projects.php?featured=1). Hidden when no project is featured. -->
+      <div id="featured-section" hidden>
+        <div class="section-head reveal reveal-up" style="margin-top: var(--space-8);">
+          <span class="eyebrow" data-i18n="home.featured.eyebrow">Projets</span>
+          <h2 data-i18n="home.featured.title">Projets phares</h2>
+        </div>
+        <div id="featured-projects" class="card-grid"></div>
+        <div class="featured-projects-more"><a class="btn btn-ghost" href="projects/index.php" data-i18n="home.featured.more">Voir tous les projets</a></div>
       </div>
-      <div id="featured-projects" class="card-grid"></div>
-      <div class="featured-projects-more"><a class="btn btn-ghost" href="projects/index.php">Voir tous les projets</a></div>
-      <p class="footer-note reveal reveal-up" data-i18n="home.featured.note" style="margin-top:1.5rem;">Section connectée à la base de données — le contenu détaillé arrive avec les projets réels.</p>
     </div>
   </section>
 
@@ -182,8 +150,8 @@
     <div class="container">
       <div class="cta-banner reveal reveal-up">
         <div>
-          <h3 data-i18n="home.cta.title">Discutons de votre projet</h3>
-          <p class="text-dim" style="margin:0.4rem 0 0;" data-i18n="home.cta.text">Disponible pour des missions freelance, un stage ou un poste junior.</p>
+          <h2 data-i18n="home.cta.title">Un projet, une question ?</h2>
+          <p class="text-dim" style="margin:0.4rem 0 0;" data-i18n="home.cta.text">Écrivez-moi par e-mail, par téléphone ou sur WhatsApp.</p>
         </div>
         <a class="btn btn-primary" href="contact.html" data-i18n="home.cta.btn">Me contacter</a>
       </div>

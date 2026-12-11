@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>À propos — Alpha Moussa Sow</title>
-<meta name="description" content="Parcours d'Alpha Moussa Sow, de la Licence MIAGE à ses projets actuels." />
+<title data-i18n="meta.about.title">À propos — Alpha Moussa Sow</title>
+<meta name="description" content="Alpha Moussa Sow : Licence MIAGE (Université Kofi Annan de Guinée, 2023–2026), développeur chez Sawa Mind Group à Conakry." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/pages.css" />
 </head>
-<body>
+<body data-page="about">
 
-<a class="skip-link" href="#main">Aller au contenu</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
 
 <div data-include="header"></div>
 
@@ -26,22 +26,41 @@
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow" data-i18n="about.eyebrow">À propos</span>
-      <h1 data-i18n="about.title">Mon parcours</h1>
+      <h1 data-i18n="about.title">Qui je suis</h1>
     </div>
   </section>
 
   <section>
     <div class="container about-layout">
       <div class="about-panel reveal reveal-left">
-        <span class="eyebrow">À propos</span>
-        <h2>Je crée des solutions numériques utiles, simples et bien pensées.</h2>
-        <p>Je suis Alpha Moussa Sow, développeur web et systèmes d'information en formation MIAGE. Mon approche est simple : comprendre le besoin, faire le bon choix technique, puis livrer une solution claire, rapide et fonctionnelle.</p>
-        <p>J'aime travailler sur des projets qui ont du sens pour un client ou une organisation locale : site vitrine, système de gestion, réservation, outil interne ou interface digitale pour mieux servir ses clients.</p>
-        <div class="about-quote">"Je préfère une solution utile et bien faite qu'une interface trop lourde ou inutile."</div>
+        <span class="eyebrow" data-i18n="about.panel.eyebrow">Présentation</span>
+        <h2 data-i18n="about.panel.title">Je crée des solutions numériques utiles, simples et bien pensées.</h2>
+        <p data-i18n="about.p1">Je suis Alpha Moussa Sow, développeur web et systèmes d'information. J'ai suivi une Licence MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) à l'Université Kofi Annan de Guinée, de 2023 à 2026 : une formation qui associe développement logiciel, gestion et systèmes d'information.</p>
+        <p data-i18n="about.p2">Depuis octobre 2026, je suis développeur chez Sawa Mind Group à Conakry. J'ai créé et mis en ligne le site de l'entreprise, et je développe la plateforme Super App après avoir analysé ses processus métier.</p>
+        <p data-i18n="about.p3">J'utilise aussi des outils d'aide au développement par IA, en complément d'une bonne compréhension du code et d'une démarche de projet claire.</p>
+        <p class="about-quote" data-i18n="about.quote">« Je préfère une solution utile et bien faite à une interface lourde et inutile. »</p>
       </div>
 
       <div class="avatar-frame reveal reveal-right">
-        <img src="businessman-512x512.png" alt="Portrait d'Alpha Moussa Sow" style="width:100%; height:100%; object-fit:cover;" />
+        <img src="businessman-512x512.png" alt="Portrait d'Alpha Moussa Sow" data-i18n-attr="alt:about.avatar.alt" width="512" height="512" style="width:100%; height:100%; object-fit:cover;" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="value-grid">
+        <article class="card reveal reveal-up">
+          <h2 class="card-title" data-i18n="about.edu.title">Formation</h2>
+          <p class="text-dim" data-i18n="about.edu.text">Licence MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université Kofi Annan de Guinée, Conakry — 2023–2026</p>
+        </article>
+        <article class="card reveal reveal-up" data-reveal-delay="80">
+          <h2 class="card-title" data-i18n="about.lang.title">Langues</h2>
+          <ul class="plain-list">
+            <li data-i18n="about.lang.fr">Français : langue de scolarité</li>
+            <li data-i18n="about.lang.en">Anglais : courant</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -49,56 +68,28 @@
   <section>
     <div class="container">
       <div class="section-head reveal reveal-up">
-        <span class="eyebrow">Méthode</span>
-        <h2>Comment je travaille</h2>
+        <span class="eyebrow" data-i18n="about.method.eyebrow">Méthode</span>
+        <h2 data-i18n="about.method.title">Comment je travaille</h2>
       </div>
 
       <div class="value-grid">
         <article class="card reveal reveal-up">
-          <h3>1. Comprendre le besoin</h3>
-          <p class="text-dim">Je commence par identifier le vrai problème, l'objectif de la solution et l'utilité pour l'utilisateur final.</p>
+          <h3 data-i18n="about.method1.title">1. Comprendre le besoin</h3>
+          <p class="text-dim" data-i18n="about.method1.text">J'identifie le vrai problème, l'objectif de la solution et son utilité pour l'utilisateur final.</p>
         </article>
         <article class="card reveal reveal-up" data-reveal-delay="80">
-          <h3>2. Concevoir sans complexité</h3>
-          <p class="text-dim">Je cherche une architecture simple, une navigation claire et un parcours utilisateur naturel.</p>
+          <h3 data-i18n="about.method2.title">2. Concevoir simplement</h3>
+          <p class="text-dim" data-i18n="about.method2.text">Je modélise les données et les processus (Merise), puis je cherche une architecture simple et un parcours utilisateur naturel.</p>
         </article>
         <article class="card reveal reveal-up" data-reveal-delay="160">
-          <h3>3. Développer puis itérer</h3>
-          <p class="text-dim">Je construis une première version utile, puis j'améliore le design, la logique et la robustesse selon le besoin.</p>
+          <h3 data-i18n="about.method3.title">3. Développer, tester, améliorer</h3>
+          <p class="text-dim" data-i18n="about.method3.text">Je construis une première version utile, je la teste, puis j'améliore la logique, le design et la robustesse.</p>
         </article>
       </div>
-    </div>
-  </section>
 
-  <section class="story-section">
-    <div class="container story-layout">
-      <div class="section-head reveal reveal-up">
-        <span class="eyebrow">Parcours</span>
-        <h2>Étapes clés</h2>
+      <div class="featured-projects-more reveal reveal-up">
+        <a class="btn btn-ghost" href="experience.html" data-i18n="about.more">Voir mon parcours détaillé</a>
       </div>
-
-      <ol class="story-timeline">
-        <li class="reveal reveal-left">
-          <span class="timeline-date">2023</span>
-          <h3>Début de la Licence MIAGE</h3>
-          <p class="text-dim">J'ai commencé une formation qui mélange logique, gestion et développement, avec une forte orientation systèmes d'information.</p>
-        </li>
-        <li class="reveal reveal-left" data-reveal-delay="100">
-          <span class="timeline-date">2023 – 2026</span>
-          <h3>Premiers projets concrets</h3>
-          <p class="text-dim">J'ai travaillé sur des projets réels comme des sites vitrines, des solutions de gestion et des outils digitaux pour des structures locales.</p>
-        </li>
-        <li class="reveal reveal-left" data-reveal-delay="200">
-          <span class="timeline-date">2026</span>
-          <h3>Acquisition de la Licence</h3>
-          <p class="text-dim">J'ai consolidé mes bases en développement, architecture, gestion de projet et mise en pratique sur des cas concrets.</p>
-        </li>
-        <li class="reveal reveal-left" data-reveal-delay="300">
-          <span class="timeline-date">Aujourd'hui</span>
-          <h3>Vers le monde professionnel</h3>
-          <p class="text-dim">Je cherche maintenant des stages, missions freelance et premières expériences pour continuer à apprendre et créer de la vraie valeur.</p>
-        </li>
-      </ol>
     </div>
   </section>
 

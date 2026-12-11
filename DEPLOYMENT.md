@@ -155,3 +155,13 @@ chmod 644 .htaccess
 | **Uploaded images return 403 or fail to upload** | Directory permissions or missing folder | Ensure `uploads/projects` and `uploads/tech` exist and have `755` permissions. |
 | **Database error on `/projects/index.php`** | Database schema not imported | Import [`database/schema.sql`](file:///c:/xampp2/htdocs/Portfolio/database/schema.sql) in phpMyAdmin. |
 | **CSS/JS not loading** | Incorrect base URL or rewrite issues | Ensure `.htaccess` is uploaded and Apache `mod_headers` & `mod_rewrite` are active. |
+
+## Update 2026-12 — projects (run once on AlwaysData)
+
+1. Back up the database first (phpMyAdmin → Export).
+2. Upload the changed files (FileZilla / WinSCP).
+3. phpMyAdmin → select the portfolio database → SQL tab → run, in this order:
+   1. `database/migration_2026-12_projects_bilingual.sql`
+   2. `database/seed_projects_2026-12.sql`
+   Both files can be re-run safely (MariaDB `IF NOT EXISTS`, upsert on `slug`).
+4. Check `/projects/index.php` and the home page "Projets phares".
