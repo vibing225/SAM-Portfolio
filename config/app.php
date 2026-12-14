@@ -2,7 +2,16 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/Validator.php';
+/** Project root (holds .env, config/, src/, database/). */
+if (!defined('BASE_PATH')) {
+    define('BASE_PATH', dirname(__DIR__));
+}
+/** Web root: the only folder served by Apache. */
+if (!defined('PUBLIC_PATH')) {
+    define('PUBLIC_PATH', BASE_PATH . '/public');
+}
+
+require_once BASE_PATH . '/src/Validator.php';
 
 function env(string $key, mixed $default = null): mixed
 {
@@ -10,7 +19,7 @@ function env(string $key, mixed $default = null): mixed
 
     if (!$loaded) {
         $loaded = true;
-        $envFile = __DIR__ . '/../.env';
+        $envFile = BASE_PATH . '/.env';
         if (is_file($envFile)) {
             $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
             foreach ($lines as $line) {
@@ -87,8 +96,8 @@ function projectLabel(array $labels, ?string $key, string $lang): string
 
 function setupIsComplete(): bool
 {
-    $envPath = __DIR__ . '/../.env';
-    $markerPath = __DIR__ . '/../.setup-complete';
+    $envPath = BASE_PATH . '/.env';
+    $markerPath = BASE_PATH . '/.setup-complete';
 
     if (!is_file($envPath) || !is_file($markerPath)) {
         return false;

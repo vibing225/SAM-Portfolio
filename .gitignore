@@ -18,17 +18,17 @@
 Thumbs.db
 
 # Local uploads you may not want to version
-/uploads/*
-!/uploads/.htaccess
-!/uploads/projects/
-/uploads/projects/*
-!/uploads/projects/.htaccess
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/projects/
+/public/uploads/projects/*
+!/public/uploads/projects/.htaccess
 
 # Local setup markers
 .setup-complete
 
 # Local project handoff and private spec files
-HANDOFF.md
+docs/HANDOFF.md
 
 # Project context files (local working notes / specs)
 01-PROJECT-CONTEXT.pdf

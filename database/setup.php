@@ -7,7 +7,7 @@ $dbname = (string) env('DB_NAME', 'portfolio_db');
 $user = (string) env('DB_USER', 'root');
 $password = (string) env('DB_PASS', '');
 
-require_once __DIR__ . '/../includes/DatabaseInstaller.php';
+require_once BASE_PATH . '/src/DatabaseInstaller.php';
 
 // Usage: php database/setup.php   (reads DB_* from .env)
 // Creates the database if missing, the tables, applies the 2026-12 migration

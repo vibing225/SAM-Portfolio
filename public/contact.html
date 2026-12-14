@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="meta.contact.title">Contact — Alpha Moussa Sow</title>
+<meta name="description" content="Contacter Alpha Moussa Sow : e-mail, téléphone et WhatsApp — Conakry, Guinée." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/base.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+<link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body data-page="contact">
+
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
+
+<div data-include="header"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="contact.eyebrow">Contact</span>
+      <h1 data-i18n="contact.title">Me contacter</h1>
+      <p class="lead" data-i18n="contact.lead">Pour un projet, une opportunité ou une question, vous pouvez m'écrire par e-mail, m'appeler ou m'envoyer un message WhatsApp.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact-grid">
+
+      <div class="contact-info">
+        <div class="card reveal reveal-left">
+          <span class="contact-label" data-i18n="contact.info.location">Localisation</span>
+          <p data-i18n="contact.info.location.value">Conakry, Guinée</p>
+        </div>
+        <div class="card reveal reveal-left" data-reveal-delay="100">
+          <span class="contact-label" data-i18n="contact.info.email">E-mail</span>
+          <p><a href="mailto:22mysam@gmail.com">22mysam@gmail.com</a></p>
+        </div>
+        <div class="card reveal reveal-left" data-reveal-delay="200">
+          <span class="contact-label" data-i18n="contact.info.phone">Téléphone</span>
+          <p><a href="tel:+224612522199">+224 612 52 21 99</a></p>
+        </div>
+        <div class="card contact-wa reveal reveal-left" data-reveal-delay="300">
+          <span class="contact-label">WhatsApp</span>
+          <p class="text-dim" data-i18n="contact.whatsapp.text">Envoyez-moi un message WhatsApp déjà préparé pour démarrer la conversation.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/224612522199?text=Bonjour%20Alpha%2C%20j%E2%80%99aimerais%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" data-i18n="contact.whatsapp.btn">Discuter sur WhatsApp</a>
+        </div>
+      </div>
+
+      <form class="card reveal reveal-right" id="contact-form" method="post" action="mailto:22mysam@gmail.com" enctype="text/plain" novalidate>
+        <div class="field">
+          <label for="name" data-i18n="contact.form.name">Nom complet</label>
+          <input type="text" id="name" name="name" autocomplete="name" required />
+          <span class="field-error" data-i18n="contact.form.required">Ce champ est obligatoire.</span>
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="contact.form.email">Adresse email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+          <span class="field-error" data-i18n="contact.form.required">Ce champ est obligatoire.</span>
+        </div>
+        <div class="field">
+          <label for="message" data-i18n="contact.form.message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+          <span class="field-error" data-i18n="contact.form.required">Ce champ est obligatoire.</span>
+        </div>
+        <button class="btn btn-primary" type="submit" data-i18n="contact.form.submit">Envoyer le message</button>
+        <p class="footer-note form-status" role="status" hidden></p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<div data-include="footer"></div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/includes.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
