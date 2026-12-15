@@ -50,6 +50,12 @@ function setupRevealObserver() {
     return;
   }
 
+  // Anything already on screen (or above it, e.g. after an anchor jump) shows at once.
+  revealEls.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible');
+  });
+  document.documentElement.classList.add('js-reveal');
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -58,9 +64,9 @@ function setupRevealObserver() {
       entry.target.classList.add('is-visible');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
-  revealEls.forEach((el) => observer.observe(el));
+  revealEls.forEach((el) => { if (!el.classList.contains('is-visible')) observer.observe(el); });
 }
 
 /* Sticky nav gets a stronger background once the page is scrolled. */

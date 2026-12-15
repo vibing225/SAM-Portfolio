@@ -272,13 +272,13 @@
 }
 
 /* ---------- Reveal ---------- */
-.reveal {
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
-}
-.reveal-up { transform: translateY(28px); }
-.reveal-left { transform: translateX(-28px); }
-.reveal-right { transform: translateX(28px); }
+/* Content is visible by default; it is only hidden for the animation once
+   main.js has confirmed it is running (html.js-reveal). */
+.reveal { transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+.js-reveal .reveal:not(.is-visible) { opacity: 0; }
+.js-reveal .reveal-up:not(.is-visible) { transform: translateY(28px); }
+.js-reveal .reveal-left:not(.is-visible) { transform: translateX(-28px); }
+.js-reveal .reveal-right:not(.is-visible) { transform: translateX(28px); }
 .reveal.is-visible {
   opacity: 1;
   transform: translate(0, 0);
