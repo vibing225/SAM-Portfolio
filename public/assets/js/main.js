@@ -6,7 +6,7 @@
    =========================================================== */
 
 function syncNavState() {
-  // Each page declares <body data-page="home|about|experience|skills|projects|contact">.
+  // Each page declares <body data-page="home|about|projects|contact">.
   const page = document.body.dataset.page || '';
 
   document.querySelectorAll('.nav-link, .bottom-nav-item').forEach((link) => {
@@ -138,7 +138,7 @@ function renderFeaturedProjects() {
 
         const image = project.image_path
           ? `<img src="${escapeHtml(project.image_path)}" alt="" loading="lazy">`
-          : `<span class="ph-mono" aria-hidden="true">${escapeHtml(((project.title && project.title.fr) || '?').charAt(0).toUpperCase())}</span>`;
+          : `<div class="ph-cover" aria-hidden="true"><span class="ph-dots"><i></i><i></i><i></i></span><span class="ph-title">${escapeHtml((project.title && project.title.fr) || '')}</span>${techs.length ? `<span class="ph-stack">${escapeHtml(techs.slice(0, 3).join(' · '))}</span>` : ''}</div>`;
 
 
         return `

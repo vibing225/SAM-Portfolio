@@ -145,7 +145,12 @@ try {
                                         <?php $img = isHttpUrl($project['image_path']) ? (string) $project['image_path'] : '../' . ltrim((string) $project['image_path'], '/'); ?>
                                         <img src="<?= e($img); ?>" alt="<?= e('Capture d\'écran — ' . $titleFr); ?>" loading="lazy" />
                                     <?php else: ?>
-                                        <span class="ph-mono" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($titleFr, 0, 1))); ?></span>
+                                        <?php $phStack = array_slice(array_values(array_filter(array_map('trim', explode(',', (string) ($project['technologies'] ?? ''))))), 0, 3); ?>
+                                        <div class="ph-cover" aria-hidden="true">
+                                            <span class="ph-dots"><i></i><i></i><i></i></span>
+                                            <span class="ph-title"><?= e($titleFr); ?></span>
+                                            <?php if ($phStack): ?><span class="ph-stack"><?= e(implode(' · ', $phStack)); ?></span><?php endif; ?>
+                                        </div>
                                     <?php endif; ?>
                                 </div>
 

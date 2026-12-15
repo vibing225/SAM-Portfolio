@@ -26,7 +26,7 @@ If your host does not let you change it, it still works: the root `.htaccess` fo
 SAM-Portfolio/
 ├── public/                     ← WEB ROOT: the only folder Apache serves
 │   ├── index.php / index.html  Home (index.php sends to setup.php until configured)
-│   ├── about.html (+ skills)  experience.html  contact.html  skills.html (redirect)
+│   ├── about.html (+ parcours, skills)  contact.html  experience.html + skills.html (redirects)
 │   ├── contact-submit.php      Contact form handler
 │   ├── setup.php               First-launch wizard (writes ../.env)
 │   ├── projects/index.php      Public projects page (MySQL)

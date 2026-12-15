@@ -171,7 +171,7 @@ Restructured 2026-12-14: only `public/` is served (see docs/DEPLOYMENT.md).
 SAM-Portfolio/
 ├── public/                     ← WEB ROOT: the only folder Apache serves
 │   ├── index.php / index.html  Home (index.php sends to setup.php until configured)
-│   ├── about.html (+ skills)  experience.html  contact.html  skills.html (redirect)
+│   ├── about.html (+ parcours, skills)  contact.html  experience.html + skills.html (redirects)
 │   ├── contact-submit.php      Contact form handler
 │   ├── setup.php               First-launch wizard (writes ../.env)
 │   ├── projects/index.php      Public projects page (MySQL)
@@ -376,3 +376,11 @@ skeleton; re-verify once dynamic content and the admin panel land.
   `.htaccess` rule that never actually blocked `config/` and `database/`.
 - About + Skills merged into about.html (#competences); skills.html redirects there; nav has 5 entries.
 - New footer: contact call-to-action band (hidden on the contact page), bio, Navigation / Contact / Code columns, back-to-top.
+
+### 2026-12-15
+- Parcours merged into À propos as `#parcours` (single timeline: job, freelance,
+  education). `experience.html` is now a redirect; nav has 4 entries.
+- À propos: profile card (initials, role, education, languages, base) replaces the
+  stock silhouette and the Formation/Langues band; hero lead line added.
+- Project cards without an image show a framed cover (title + first 3 techs).
+- Section spacing reduced site-wide (padding-block: --space-7).

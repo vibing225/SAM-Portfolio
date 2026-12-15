@@ -27,6 +27,7 @@
     <div class="container">
       <span class="eyebrow" data-i18n="about.eyebrow">À propos</span>
       <h1 data-i18n="about.title">Qui je suis</h1>
+      <p class="lead" data-i18n="about.lead">Développeur web et systèmes d'information à Conakry : mon parcours, ma façon de travailler et les technologies que j'utilise réellement.</p>
     </div>
   </section>
 
@@ -41,27 +42,69 @@
         <p class="about-quote" data-i18n="about.quote">« Je préfère une solution utile et bien faite à une interface lourde et inutile. »</p>
       </div>
 
-      <div class="avatar-frame reveal reveal-right">
-        <img src="assets/img/portrait.png" alt="Portrait d'Alpha Moussa Sow" data-i18n-attr="alt:about.avatar.alt" width="512" height="512" style="width:100%; height:100%; object-fit:cover;" />
-      </div>
+      <aside class="profile-card reveal reveal-right" aria-label="Profil">
+        <div class="profile-mono" aria-hidden="true">AS</div>
+        <p class="profile-name">Alpha Moussa Sow</p>
+        <p class="profile-role" data-i18n="about.card.role">Développeur — Sawa Mind Group</p>
+        <dl class="profile-facts">
+          <div><dt data-i18n="about.edu.title">Formation</dt><dd data-i18n="about.card.edu">Licence MIAGE — Université Kofi Annan de Guinée, 2023–2026</dd></div>
+          <div><dt data-i18n="about.lang.title">Langues</dt><dd data-i18n="about.card.lang">Français (langue de scolarité), anglais (courant)</dd></div>
+          <div><dt data-i18n="about.card.base">Basé à</dt><dd data-i18n="contact.info.location.value">Conakry, Guinée</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
-  <section>
+  <section id="parcours" class="journey-section" aria-labelledby="journey-title">
     <div class="container">
-      <div class="value-grid">
-        <article class="card reveal reveal-up">
-          <h2 class="card-title" data-i18n="about.edu.title">Formation</h2>
-          <p class="text-dim" data-i18n="about.edu.text">Licence MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université Kofi Annan de Guinée, Conakry — 2023–2026</p>
-        </article>
-        <article class="card reveal reveal-up" data-reveal-delay="80">
-          <h2 class="card-title" data-i18n="about.lang.title">Langues</h2>
-          <ul class="plain-list">
-            <li data-i18n="about.lang.fr">Français : langue de scolarité</li>
-            <li data-i18n="about.lang.en">Anglais : courant</li>
-          </ul>
-        </article>
+      <div class="section-head reveal reveal-up">
+        <span class="eyebrow" data-i18n="experience.eyebrow">Parcours</span>
+        <h2 id="journey-title" data-i18n="experience.title">Expérience et formation</h2>
       </div>
+      <ol class="journey">
+        <li class="journey-item is-current reveal reveal-up" data-reveal-delay="0">
+          <div class="journey-when">
+            <span class="journey-date" data-i18n="experience.sawa.date">Octobre 2026 – aujourd'hui</span>
+            <span class="journey-kind" data-i18n="journey.kind.job">Emploi</span>
+          </div>
+          <article class="journey-card">
+            <h3 data-i18n="experience.sawa.title">Développeur — Sawa Mind Group</h3>
+            <p class="journey-place" data-i18n="experience.sawa.place">Conakry, Guinée</p>
+            <ul class="journey-points">
+              <li data-i18n="experience.sawa.li1">Création et mise en ligne du site de l'entreprise (sawa-mindgroup.com).</li>
+              <li data-i18n="experience.sawa.li2">Analyse des processus métier de l'entreprise et développement de la plateforme Super App, en tant que seul développeur.</li>
+            </ul>
+          </article>
+        </li>
+        <li class="journey-item reveal reveal-up" data-reveal-delay="100">
+          <div class="journey-when">
+            <span class="journey-date" data-i18n="experience.clients.date">Depuis 2023</span>
+            <span class="journey-kind" data-i18n="journey.kind.freelance">Indépendant</span>
+          </div>
+          <article class="journey-card">
+            <h3 data-i18n="experience.clients.title">Projets web pour des clients, en indépendant</h3>
+            <p class="journey-place" data-i18n="experience.clients.place">Conakry, Guinée</p>
+            <ul class="journey-points">
+              <li data-i18n="experience.clients.li1">SamiSpa : site de réservation en ligne pour un spa.</li>
+              <li data-i18n="experience.clients.li2">Amore Mio : site d'un glacier artisanal (en cours de finalisation).</li>
+            </ul>
+          </article>
+        </li>
+        <li class="journey-item is-edu reveal reveal-up" data-reveal-delay="200">
+          <div class="journey-when">
+            <span class="journey-date" data-i18n="experience.miage.date">2023 – 2026</span>
+            <span class="journey-kind" data-i18n="experience.edu.title">Formation</span>
+          </div>
+          <article class="journey-card">
+            <h3 data-i18n="experience.miage.title">Licence MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises)</h3>
+            <p class="journey-place" data-i18n="experience.miage.place">Université Kofi Annan de Guinée, Conakry</p>
+            <ul class="journey-points">
+              <li data-i18n="experience.miage.li1">Projet Casa : chef d'équipe (6 étudiants), analyse Merise et développement de la majeure partie de l'application.</li>
+              <li data-i18n="experience.miage.li2">Inter-Département UKAG : chef de projet et principal développeur de la plateforme de la compétition sportive inter-départements de l'université (équipe de 3).</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -120,9 +163,6 @@
               <li class="skill-chip is-used"><span class="skill-ico" aria-hidden="true">W</span><span class="skill-name">WinSCP</span></li>
           </ul>
         </section>
-      </div>
-      <div class="featured-projects-more reveal reveal-up">
-        <a class="btn btn-ghost" href="experience.html" data-i18n="about.more">Voir mon parcours détaillé</a>
       </div>
     </div>
   </section>
