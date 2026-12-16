@@ -191,3 +191,33 @@ chmod 644 .htaccess
 4. Delete the old top-level folders/files that moved: `admin/`, `api/`, `css/`, `js/`, `includes/`, `projects/`, `uploads/`, `*.html`, `index.php`, `setup.php`, `contact-submit.php`, `businessman-512x512.png`.
 5. AlwaysData → set the site's root directory to `…/public` (recommended; the root `.htaccess` covers you until then).
 6. Check: home, `/projects/`, `/admin/login.php`, and that `/config/db.php` and `/.env` return 403/404.
+
+## InfinityFree (free hosting, used since 2026-12-16)
+
+AlwaysData refused the sign-up, so the site runs on InfinityFree (PHP + MySQL, FTP only).
+
+1. Create a hosting account and a MySQL database in the InfinityFree control panel.
+2. Upload the project with FileZilla (host `ftpupload.net`, port 21, the hosting
+   account's FTP password from *FTP Details*). Put the **contents** of the repo in
+   `htdocs/` (not `.git`, not a local `.env`). The site's document root cannot be
+   changed there: the root `.htaccess` rewrites every request into `public/`, so
+   `config/`, `src/`, `database/` and `.env` stay unreachable.
+3. Edit `htdocs/.env` (enable *Force showing hidden files* in FileZilla):
+   ```
+   DB_HOST=sqlXXX.infinityfree.com
+   DB_NAME=if0_XXXXXXXX_<name>
+   DB_USER=if0_XXXXXXXX
+   DB_PASS=<MySQL password>
+   APP_TIMEZONE=Africa/Conakry
+   ADMIN_USERNAME=admin
+   ADMIN_PASSWORD_HASH=<bcrypt hash>
+   ```
+   The setup page only asks for the admin account; it fills DB values with local
+   defaults (127.0.0.1 / root), so set the DB lines by hand, then reload `/setup.php`.
+4. Admin login: the username is always `admin` (constant in `config/app.php`).
+   To reset the password, generate a hash without shell-quoting problems:
+   `C:\xampp\php\php.exe -r "echo password_hash(trim(fgets(STDIN)), PASSWORD_BCRYPT), PHP_EOL;"`
+   (type the password, press Enter) and paste it as `ADMIN_PASSWORD_HASH=`.
+5. Project images are not in the seed: re-upload them from `/admin/`.
+6. Updates: re-upload the changed files over FTP (no git on this host).
+   A new subdomain can take up to a few hours before it resolves.
